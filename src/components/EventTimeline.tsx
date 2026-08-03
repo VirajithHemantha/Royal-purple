@@ -3,28 +3,28 @@ import { Heart, MapPin, Utensils, Sparkles, Clock } from 'lucide-react';
 
 const events = [
   {
-    time: '9.00 AM',
+    time: '4.00 PM',
     title: 'Arrival & Welcome',
-    description: 'Guests gather at the Seven Say Banquet Hall for a warm welcome and gathering.',
+    description: 'Guests gather at Rock House for a warm welcome and gathering.',
     icon: MapPin,
     color: 'from-blue-500 to-blue-600'
   },
   {
-    time: '9.20 AM',
+    time: '4.15 PM',
     title: 'Poruwa Ceremony',
     description: 'The traditional and sacred Poruwa ceremony where we unite our lives in front of our loved ones.',
     icon: Heart,
     color: 'from-rose-400 to-rose-500'
   },
   {
-    time: '12.30 PM',
-    title: 'Wedding Lunch & Reception',
-    description: 'A grand banquet lunch to celebrate our union with music, dancing, and heartfelt moments.',
+    time: '6.00 PM',
+    title: 'Wedding Dinner & Reception',
+    description: 'A grand banquet dinner to celebrate our union with music, dancing, and heartfelt moments.',
     icon: Utensils,
     color: 'from-amber-400 to-amber-500'
   },
   {
-    time: '4.30 PM',
+    time: '10.00 PM',
     title: 'Farewell',
     description: 'Thank you for joining us as we begin our beautiful journey together. Safe travels home.',
     icon: Sparkles,

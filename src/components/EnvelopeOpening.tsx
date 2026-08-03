@@ -1199,9 +1199,9 @@ export function EnvelopeOpening({ onComplete, onMusicStart }: { onComplete: () =
                   <img src="/111.png" alt="" className="card-corner-image bottom-right" aria-hidden="true" />
                   <div className="card-kicker">Promise Of Love</div>
                   <h2 className="card-title">
-                    <span className="card-title-line">Dinuka</span>
+                    <span className="card-title-line">Amasha</span>
                     <span className="card-title-amp">&</span>
-                    <span className="card-title-line">Supuni</span>
+                    <span className="card-title-line">Tharindu</span>
                   </h2>
 
                   <div className="card-subtitle">
@@ -1211,14 +1211,14 @@ export function EnvelopeOpening({ onComplete, onMusicStart }: { onComplete: () =
 
                   <div className="card-divider" />
 
-                  <div className="card-date">Thursday Morning</div>
-                  <div className="card-day">MAY 07, 2026</div>
-                  <div className="card-time">At 9:00 AM</div>
+                  <div className="card-date">Thursday Afternoon</div>
+                  <div className="card-day">SEPTEMBER 03, 2026</div>
+                  <div className="card-time">At 4:00 PM</div>
 
                   <div className="card-venue">
-                    Seven Say Banquet Hall
+                    Rock House
                     <br />
-                    Magalegoda, Veyangoda
+                    Piliyandala
                   </div>
                 </div>
               </div>

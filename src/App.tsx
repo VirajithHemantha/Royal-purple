@@ -15,7 +15,7 @@ import { Toaster } from 'sonner';
 import { EnvelopeOpening } from './components/EnvelopeOpening';
 import { CountdownTimer } from './components/CountdownTimer';
 import { PhotoGallery } from './components/PhotoGallery';
-import { EventTimeline } from './components/EventTimeline';
+
 import { RSVPForm } from './components/RSVPForm';
 import { BlessingForm } from './components/BlessingForm';
 import { FloatingParticles } from './components/FloatingParticles';
@@ -112,7 +112,7 @@ export default function App() {
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.3 }}
-          className="relative z-10 text-center max-w-4xl mx-auto"
+          className="relative z-10 w-full max-w-5xl mx-auto mt-20 mb-20 px-4 sm:px-12 py-12 sm:py-16 bg-white/50 backdrop-blur-md rounded-[40px] shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60 text-center"
         >
           {/* Decorative Top */}
           <motion.div
@@ -121,8 +121,8 @@ export default function App() {
             transition={{ delay: 0.5, type: 'spring' }}
             className="mb-8 flex justify-center"
           >
-            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#B8941F] flex items-center justify-center">
-              <Heart className="w-10 h-10 text-white" fill="white" />
+            <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#B8941F] flex items-center justify-center shadow-lg">
+              <Heart className="w-8 h-8 text-white" fill="white" />
             </div>
           </motion.div>
 
@@ -131,20 +131,9 @@ export default function App() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.7 }}
-            className="text-[#D4AF37] text-xs sm:text-sm tracking-[0.3em] sm:tracking-[0.5em] font-serif mb-6 uppercase"
+            className="text-[#D4AF37] text-xs sm:text-sm tracking-[0.4em] font-serif mb-6 uppercase"
           >
             Promise Of Love
-          </motion.div>
-
-          {/* Families */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 }}
-            className="text-xs sm:text-sm text-gray-500 font-serif mb-8 uppercase tracking-widest leading-relaxed"
-          >
-            Loving Son of Mr. Hemantha & Mrs. Dammika <br className="hidden sm:block" />
-            Together with Loving Daughter of Mr. Prasanna & Mrs. Nirupa
           </motion.div>
 
           {/* Names */}
@@ -152,34 +141,48 @@ export default function App() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.9 }}
-            className="text-4xl sm:text-6xl md:text-8xl font-serif text-[#183d72] mb-6 leading-tight"
+            className="text-5xl sm:text-7xl md:text-8xl font-serif text-[#183d72] mb-12 leading-tight drop-shadow-sm"
           >
-            Dinuka
-            <motion.span
-              className="inline-block mx-2 sm:mx-6 text-[#D4AF37]"
+            Amasha
+            <motion.div
+              className="my-2 sm:my-4 text-3xl sm:text-5xl text-[#D4AF37] italic font-light"
               animate={{ rotate: [0, 5, -5, 0] }}
-              transition={{ duration: 3, repeat: Infinity }}
+              transition={{ duration: 4, repeat: Infinity }}
             >
               &
-            </motion.span>
-            Supuni
+            </motion.div>
+            Tharindu
           </motion.h1>
 
+          {/* Families - Clearer Layout */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1 }}
-            className="text-sm sm:text-base text-gray-600 font-serif mb-8 italic"
+            className="flex flex-col sm:flex-row justify-center items-center gap-8 sm:gap-16 mb-12"
           >
-            Request the honour of the presence of Mr & Mrs / Mr / Miss / Family <br />
-            To grace the occasion of the marriage of their beloved children
+            <div className="text-center">
+              <div className="text-[10px] sm:text-xs tracking-[0.2em] text-[#D4AF37] uppercase mb-3">Loving Daughter Of</div>
+              <div className="font-serif text-[#183d72] text-base sm:text-lg">
+                Mr. Samantha Bopearachchi<br />& Mrs. Chamila Priyadarshani
+              </div>
+            </div>
+            
+            <div className="hidden sm:block w-px h-16 bg-gradient-to-b from-transparent via-[#D4AF37]/50 to-transparent"></div>
+            
+            <div className="text-center">
+              <div className="text-[10px] sm:text-xs tracking-[0.2em] text-[#D4AF37] uppercase mb-3">Loving Son Of</div>
+              <div className="font-serif text-[#183d72] text-base sm:text-lg">
+                Mr. Anurasiri Dias<br />& Mrs. Ajanatha Damayanthi
+              </div>
+            </div>
           </motion.div>
 
           {/* Decorative Line */}
-          <div className="flex items-center justify-center gap-4 mb-8">
-            <div className="w-24 h-px bg-gradient-to-r from-transparent to-[#D4AF37]" />
+          <div className="flex items-center justify-center gap-4 mb-10">
+            <div className="w-16 sm:w-32 h-px bg-gradient-to-r from-transparent to-[#D4AF37]" />
             <Sparkles className="w-5 h-5 text-[#D4AF37]" />
-            <div className="w-24 h-px bg-gradient-to-l from-transparent to-[#D4AF37]" />
+            <div className="w-16 sm:w-32 h-px bg-gradient-to-l from-transparent to-[#D4AF37]" />
           </div>
 
           {/* Subtitle */}
@@ -187,13 +190,25 @@ export default function App() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.1 }}
-            className="text-base sm:text-xl md:text-2xl text-gray-700 font-serif max-w-2xl mx-auto leading-relaxed px-2 mb-10"
+            className="text-base sm:text-lg md:text-xl text-gray-700 font-serif max-w-2xl mx-auto leading-relaxed px-2 mb-8"
           >
-            Invite you to join their wedding celebration on <br />
-            <span className="text-[#183d72] font-bold">Thursday 07 May 2026 At 9 AM</span>
+            Joyfully invite you to share in their happiness as they unite in marriage on
           </motion.p>
 
-
+          {/* Highlighted Date & Venue */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 1.2 }}
+            className="inline-block px-6 py-5 sm:px-10 sm:py-6 bg-[#183d72]/[0.03] rounded-3xl border border-[#183d72]/10 backdrop-blur-sm"
+          >
+            <div className="text-2xl sm:text-3xl md:text-4xl font-serif text-[#183d72] font-bold mb-2">
+              Thursday, 03 September 2026
+            </div>
+            <div className="text-[#D4AF37] tracking-[0.2em] text-xs sm:text-sm font-semibold uppercase">
+              At 4:00 PM • Rock House, Piliyandala
+            </div>
+          </motion.div>
         </motion.div>
 
         {/* Scroll Indicator */}
@@ -278,7 +293,7 @@ export default function App() {
                 <Calendar className="w-8 h-8" />
               </div>
               <h3 className="text-2xl font-serif text-[#183d72] mb-3">Date</h3>
-              <p className="text-xl text-gray-700 font-serif">May 07, 2026</p>
+              <p className="text-xl text-gray-700 font-serif">September 03, 2026</p>
               <p className="text-sm text-gray-500 mt-2 uppercase tracking-widest">Thursday</p>
             </motion.div>
 
@@ -297,7 +312,7 @@ export default function App() {
                 <Clock className="w-8 h-8" />
               </div>
               <h3 className="text-2xl font-serif text-[#183d72] mb-3">Time</h3>
-              <p className="text-xl text-gray-700 font-serif">9:00 AM</p>
+              <p className="text-xl text-gray-700 font-serif">4:00 PM</p>
               <p className="text-sm text-gray-500 mt-2 uppercase tracking-widest">Arrival & Gathering</p>
             </motion.div>
 
@@ -316,8 +331,8 @@ export default function App() {
                 <MapPin className="w-8 h-8" />
               </div>
               <h3 className="text-2xl font-serif text-[#183d72] mb-3">Venue</h3>
-              <p className="text-xl text-gray-700 font-serif">Seven Say Banquet Hall</p>
-              <p className="text-sm text-gray-500 mt-2 uppercase tracking-widest">Magalegoda, Veyangoda</p>
+              <p className="text-xl text-gray-700 font-serif">Rock House</p>
+              <p className="text-sm text-gray-500 mt-2 uppercase tracking-widest">Piliyandala</p>
             </motion.div>
           </div>
         </div>
@@ -336,7 +351,7 @@ export default function App() {
               Counting Down
             </h2>
             <p className="text-xl text-gray-600 font-serif">
-              Until the marriage of Dinuka & Supuni
+              Until the marriage of Amasha & Tharindu
             </p>
           </motion.div>
 
@@ -344,26 +359,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* Event Timeline Section */}
-      <section id="timeline" className="py-24 px-4 relative">
-        <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-5xl font-serif text-[#183d72] mb-4 uppercase tracking-widest">
-              Event Timeline
-            </h2>
-            <p className="text-xl text-gray-600 font-serif lowercase italic">
-              [PORUWA CEREMONY AT 9.20AM]
-            </p>
-          </motion.div>
 
-          <EventTimeline />
-        </div>
-      </section>
 
       {/* Location Section */}
       <section className="py-24 px-4 bg-gradient-to-b from-transparent via-blue-50/50 to-transparent relative">
@@ -378,7 +374,7 @@ export default function App() {
               Location
             </h2>
             <p className="text-xl text-gray-600 font-serif">
-              Seven Say Banquet Hall
+              Rock House Piliyandala
             </p>
           </motion.div>
 
@@ -420,13 +416,13 @@ export default function App() {
                 </motion.div>
               </div>
               <p className="relative z-10 text-[#183d72] font-serif text-lg font-semibold tracking-widest uppercase mt-2">
-                Seven Say Banquet Hall
+                Rock House
               </p>
               <p className="relative z-10 text-gray-500 text-sm uppercase tracking-widest">
-                Magalegoda, Veyangoda
+                Piliyandala
               </p>
               <a
-                href="https://maps.app.goo.gl/NGvq8VkyoAUX5iiV8"
+                href="https://maps.app.goo.gl/YZLnVfXq4oSoVDYd9?g_st=ic"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="relative z-10 mt-2 inline-flex items-center gap-2 px-8 py-3 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#B8941F] text-white font-serif text-sm tracking-widest uppercase shadow-lg hover:scale-105 transition-transform"
@@ -438,23 +434,14 @@ export default function App() {
 
             <div className="p-8 text-center font-serif">
               <h3 className="text-2xl font-serif text-[#183d72] mb-3">
-                Seven Say Banquet Hall
+                Rock House
               </h3>
               <p className="text-gray-600 mb-4 uppercase tracking-widest text-sm">
-                Magalegoda, Veyangoda
+                Piliyandala
               </p>
-              <div className="flex flex-wrap justify-center gap-6 text-sm mb-6">
-                <div className="flex items-center gap-2 text-gray-600">
-                  <Phone className="w-4 h-4 text-[#D4AF37]" />
-                  <span>Dinuka: 0757534033</span>
-                </div>
-                <div className="flex items-center gap-2 text-gray-600">
-                  <Phone className="w-4 h-4 text-[#D4AF37]" />
-                  <span>Prasanna: 0772693907</span>
-                </div>
-              </div>
+
               <a
-                href="https://maps.app.goo.gl/NGvq8VkyoAUX5iiV8"
+                href="https://maps.app.goo.gl/YZLnVfXq4oSoVDYd9?g_st=ic"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#B8941F] text-white font-serif text-sm tracking-widest uppercase shadow-lg hover:scale-105 transition-transform"
@@ -480,7 +467,7 @@ export default function App() {
               RSVP
             </h2>
             <p className="text-xl text-gray-600 font-serif">
-              Kindly respond by 17 April 2026
+              Kindly respond by 17 August 2026
             </p>
           </motion.div>
 
@@ -501,7 +488,7 @@ export default function App() {
               Blessings & Wishes
             </h2>
             <p className="text-xl text-gray-600 font-serif">
-              Share your love and blessings with Dinuka & Supuni
+              Share your love and blessings with Amasha & Tharindu
             </p>
           </motion.div>
 
@@ -532,11 +519,11 @@ export default function App() {
             </div>
 
             <div className="text-3xl font-serif text-[#183d72] mb-2 uppercase tracking-[0.2em]">
-              Dinuka & Supuni
+              Amasha & Tharindu
             </div>
-
+            
             <p className="text-gray-500 font-serif tracking-widest text-sm uppercase">
-              May 07, 2026 • Seven Say Banquet Hall
+              September 03, 2026 • Rock House Piliyandala
             </p>
           </motion.div>
         </div>
