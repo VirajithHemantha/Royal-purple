@@ -205,8 +205,9 @@ export default function App() {
             <div className="text-2xl sm:text-3xl md:text-4xl font-serif text-[#183d72] font-bold mb-2">
               Thursday, 03 September 2026
             </div>
-            <div className="text-[#D4AF37] tracking-[0.2em] text-xs sm:text-sm font-semibold uppercase">
-              At 4:00 PM • Rock House, Piliyandala
+            <div className="text-[#D4AF37] tracking-[0.2em] text-xs sm:text-sm font-semibold uppercase leading-relaxed">
+              Arrival 4:00 PM • Poruwa 4:15 PM<br />
+              Rock House, Piliyandala
             </div>
           </motion.div>
         </motion.div>
@@ -311,9 +312,25 @@ export default function App() {
               <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#B8941F] flex items-center justify-center text-white">
                 <Clock className="w-8 h-8" />
               </div>
-              <h3 className="text-2xl font-serif text-[#183d72] mb-3">Time</h3>
-              <p className="text-xl text-gray-700 font-serif">4:00 PM</p>
-              <p className="text-sm text-gray-500 mt-2 uppercase tracking-widest">Arrival & Gathering</p>
+              <h3 className="text-2xl font-serif text-[#183d72] mb-4">Time</h3>
+              <div className="space-y-3">
+                <div>
+                  <p className="text-xl text-gray-700 font-serif">4:00 PM</p>
+                  <p className="text-sm text-gray-500 mt-1 uppercase tracking-widest">Arrival & Gathering</p>
+                </div>
+                <div className="pt-3 border-t border-[#D4AF37]/20">
+                  <p className="text-xl text-gray-700 font-serif">4:15 PM</p>
+                  <p className="text-sm text-gray-500 mt-1 uppercase tracking-widest">Poruwa Ceremony</p>
+                </div>
+                <div className="pt-3 border-t border-[#D4AF37]/20">
+                  <p className="text-xl text-gray-700 font-serif">5:30 PM</p>
+                  <p className="text-sm text-gray-500 mt-1 uppercase tracking-widest">Bar</p>
+                </div>
+                <div className="pt-3 border-t border-[#D4AF37]/20">
+                  <p className="text-xl text-gray-700 font-serif">8:00 PM - 10:30 PM</p>
+                  <p className="text-sm text-gray-500 mt-1 uppercase tracking-widest">Buffet</p>
+                </div>
+              </div>
             </motion.div>
 
             <motion.div
@@ -524,6 +541,10 @@ export default function App() {
             
             <p className="text-gray-500 font-serif tracking-widest text-sm uppercase">
               September 03, 2026 • Rock House Piliyandala
+            </p>
+
+            <p className="text-gray-500 text-xs mt-8 font-sans tracking-wider">
+              Want a beautiful wedding website like this? Create yours with <a target="_blank" rel="noreferrer" className="text-[#D4AF37] hover:text-[#183d72] underline font-semibold transition-colors" href="https://wa.me/94707819074">invitemint</a>
             </p>
           </motion.div>
         </div>
