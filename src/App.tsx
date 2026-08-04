@@ -20,8 +20,26 @@ import { RSVPForm } from './components/RSVPForm';
 import { BlessingForm } from './components/BlessingForm';
 import { FloatingParticles } from './components/FloatingParticles';
 import { ImageWithFallback } from './components/ImageWithFallback';
+import { Admin } from './Admin';
 
 export default function App() {
+  // Admin Route
+  if (window.location.pathname === '/admin') {
+    return <Admin />;
+  }
+
+  // Parse Guest Name
+  const searchParams = new URLSearchParams(window.location.search);
+  const encodedGuest = searchParams.get('to');
+  let guestName = '';
+  if (encodedGuest) {
+    try {
+      guestName = decodeURIComponent(atob(encodedGuest));
+    } catch (e) {
+      guestName = encodedGuest; // Fallback
+    }
+  }
+
   const [showInvitation, setShowInvitation] = useState(false);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -186,14 +204,21 @@ export default function App() {
           </div>
 
           {/* Subtitle */}
-          <motion.p
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.1 }}
-            className="text-base sm:text-lg md:text-xl text-gray-700 font-serif max-w-2xl mx-auto leading-relaxed px-2 mb-8"
+            className="text-center mb-8"
           >
-            Joyfully invite you to share in their happiness as they unite in marriage on
-          </motion.p>
+            {guestName && (
+              <div className="text-2xl sm:text-3xl font-serif text-[#D4AF37] mb-6 italic">
+                We cordially invite {guestName}
+              </div>
+            )}
+            <p className="text-base sm:text-lg md:text-xl text-gray-700 font-serif max-w-2xl mx-auto leading-relaxed px-2">
+              Joyfully invite you to share in their happiness as they unite in marriage on
+            </p>
+          </motion.div>
 
           {/* Highlighted Date & Venue */}
           <motion.div
