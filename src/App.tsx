@@ -474,24 +474,7 @@ export default function App() {
               </a>
             </div>
 
-            <div className="p-8 text-center font-serif">
-              <h3 className="text-2xl font-serif text-[#183d72] mb-3">
-                Rock House
-              </h3>
-              <p className="text-gray-600 mb-4 uppercase tracking-widest text-sm">
-                Piliyandala
-              </p>
 
-              <a
-                href="https://maps.app.goo.gl/YZLnVfXq4oSoVDYd9?g_st=ic"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#B8941F] text-white font-serif text-sm tracking-widest uppercase shadow-lg hover:scale-105 transition-transform"
-              >
-                <MapPin className="w-4 h-4" />
-                Get Directions
-              </a>
-            </div>
           </motion.div>
         </div>
       </section>

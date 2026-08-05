@@ -8,7 +8,7 @@ export function EnvelopeOpening({ onComplete, onMusicStart }: { onComplete: () =
       if (onMusicStart) onMusicStart();
       const timer = setTimeout(() => {
         onComplete();
-      }, 6000); // Wait 6 seconds so they can read the inner card before transitioning
+      }, 3000); // Wait 3 seconds so they can read the inner card before transitioning
       return () => clearTimeout(timer);
     }
   }, [opened, onComplete, onMusicStart]);
