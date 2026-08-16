@@ -492,7 +492,7 @@ export default function App() {
               RSVP
             </h2>
             <p className="text-xl text-gray-600 font-serif">
-              Kindly respond by 17 August 2026
+              Kindly respond by 23rd August 2026
             </p>
           </motion.div>
 
