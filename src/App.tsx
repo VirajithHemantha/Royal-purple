@@ -100,25 +100,6 @@ function Invitation() {
             </motion.div>
 
             <div className="hero__names">
-              <div className="hero__ties" aria-hidden="true">
-                {[-7, 0, 7].map((angle, i) => (
-                  <motion.i
-                    key={angle}
-                    style={{ rotate: angle }}
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ delay: 0.3 + i * 0.12, duration: 1.4, ease: EASE }}
-                  />
-                ))}
-              </div>
-              <motion.img
-                src="/images/seal-at.webp"
-                alt=""
-                className="hero__seal"
-                initial={{ opacity: 0, scale: 1.15 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.2, duration: 1.2, ease: EASE }}
-              />
               <h1>
                 <motion.span
                   className="hero__a"
@@ -128,7 +109,14 @@ function Invitation() {
                 >
                   Amasha
                 </motion.span>
-                <span className="sr-only"> and </span>
+                <motion.span
+                  className="hero__and"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 1.2, duration: 1.2 }}
+                >
+                  {' & '}
+                </motion.span>
                 <motion.span
                   className="hero__t"
                   initial={{ opacity: 0, x: 40 }}
@@ -175,18 +163,6 @@ function Invitation() {
               </Reveal>
 
               <Families />
-
-              <Reveal className="letter__story">
-                <h2 className="title">A Match Made In Heaven</h2>
-                <p>
-                  We are getting married and would love to celebrate with you. A romantic evening filled with love,
-                  flowers, music, and the people who mean the most to us.
-                </p>
-                <p>
-                  Thank you for being part of our most beautiful chapter. We're excited for a lifetime of love, joy,
-                  and togetherness.
-                </p>
-              </Reveal>
             </div>
           </section>
 
