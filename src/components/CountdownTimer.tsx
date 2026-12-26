@@ -1,63 +1,43 @@
-import { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
+import { useEffect, useState } from 'react';
+
+// Arrival at Rock House, Sri Lanka time
+const WEDDING = new Date('2027-03-19T16:00:00+05:30').getTime();
 
 export function CountdownTimer() {
-  const [timeLeft, setTimeLeft] = useState<{
-    days: number;
-    hours: number;
-    minutes: number;
-    seconds: number;
-  }>({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
-    // September 03, 2026
-    const targetDate = new Date('2026-09-03T16:00:00').getTime();
-
-    const interval = setInterval(() => {
-      const now = new Date().getTime();
-      const difference = targetDate - now;
-
-      if (difference > 0) {
-        setTimeLeft({
-          days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-          hours: Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-          minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),
-          seconds: Math.floor((difference % (1000 * 60)) / 1000),
-        });
-      } else {
-        clearInterval(interval);
-      }
-    }, 1000);
-
+    const interval = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(interval);
   }, []);
 
-  const timeUnits = [
-    { label: 'Days', value: timeLeft.days },
-    { label: 'Hours', value: timeLeft.hours },
-    { label: 'Minutes', value: timeLeft.minutes },
-    { label: 'Seconds', value: timeLeft.seconds },
+  const isPast = now >= WEDDING;
+  const total = Math.floor(Math.abs(WEDDING - now) / 1000);
+  const days = Math.floor(total / 86400);
+  const rest = [
+    { label: 'Hours', value: Math.floor((total % 86400) / 3600) },
+    { label: 'Minutes', value: Math.floor((total % 3600) / 60) },
+    { label: 'Seconds', value: total % 60 },
   ];
 
   return (
-    <div className="flex flex-wrap justify-center gap-4 sm:gap-8">
-      {timeUnits.map((unit, index) => (
-        <motion.div
-          key={unit.label}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: index * 0.1 }}
-          className="bg-white/80 backdrop-blur-sm shadow-xl rounded-2xl p-6 border-2 border-[#D4AF37]/20 w-32 flex flex-col items-center justify-center transform hover:scale-105 transition-transform"
-        >
-          <div className="text-4xl sm:text-5xl font-serif text-[#183d72] mb-2 font-bold">
-            {unit.value.toString().padStart(2, '0')}
+    <div className="count">
+      <h2 className="title">{isPast ? 'Since the Wedding' : 'Counting Down'}</h2>
+      <p className="lede">
+        {isPast ? 'Amasha & Tharindu, married for' : 'Until the marriage of Amasha & Tharindu'}
+      </p>
+      <div className="count__days">
+        <strong>{days}</strong>
+        <span>{days === 1 ? 'Day' : 'Days'}</span>
+      </div>
+      <div className="count__rest">
+        {rest.map((unit) => (
+          <div key={unit.label}>
+            <strong>{unit.value.toString().padStart(2, '0')}</strong>
+            <span>{unit.label}</span>
           </div>
-          <div className="text-sm uppercase tracking-widest text-[#D4AF37] font-semibold">
-            {unit.label}
-          </div>
-        </motion.div>
-      ))}
+        ))}
+      </div>
     </div>
   );
 }

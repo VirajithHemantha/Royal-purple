@@ -1,7 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
 import { useForm } from 'react-hook-form';
-import { Send } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface RSVPFormData {
@@ -50,65 +48,36 @@ export function RSVPForm() {
   };
 
   return (
-    <motion.form
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      onSubmit={handleSubmit(onSubmit)}
-      className="max-w-2xl mx-auto bg-gradient-to-br from-white to-slate-50 rounded-2xl p-8 shadow-xl border-2 border-[#D4AF37]/30 relative"
-    >
-      {/* Decorative Corners */}
-      <div className="absolute top-4 left-4 w-12 h-12 border-l-2 border-t-2 border-[#D4AF37]" />
-      <div className="absolute top-4 right-4 w-12 h-12 border-r-2 border-t-2 border-[#D4AF37]" />
-      <div className="absolute bottom-4 left-4 w-12 h-12 border-l-2 border-b-2 border-[#D4AF37]" />
-      <div className="absolute bottom-4 right-4 w-12 h-12 border-r-2 border-b-2 border-[#D4AF37]" />
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="card">
+      <i className="filigree card__tl" />
+      <i className="filigree card__br" />
 
-      <div className="space-y-6">
-        {/* Name Field */}
-        <div>
-          <label className="block text-sm font-serif text-gray-700 mb-2">
-            Full Name *
-          </label>
-          <input
-            {...register('name', { required: 'Name is required' })}
-            className="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-[#D4AF37] focus:outline-none transition-colors bg-white"
-            placeholder="Enter your name"
-          />
-          {errors.name && (
-            <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>
-          )}
-        </div>
+      <div className="field">
+        <label htmlFor="rsvp-name">Full Name *</label>
+        <input id="rsvp-name" autoComplete="name" aria-invalid={!!errors.name} {...register('name', { required: 'Name is required' })} />
+        {errors.name && <p className="field__error" role="alert">{errors.name.message}</p>}
+      </div>
 
-        {/* Phone Field */}
-        <div>
-          <label className="block text-sm font-serif text-gray-700 mb-2">
-            Phone Number *
-          </label>
+      <div className="field-pair">
+        <div className="field">
+          <label htmlFor="rsvp-phone">Phone Number *</label>
           <input
+            id="rsvp-phone"
+            type="tel"
+            autoComplete="tel"
+            placeholder="0771234567"
+            aria-invalid={!!errors.phone}
             {...register('phone', {
               required: 'Phone number is required',
-              pattern: {
-                value: /^\+?[0-9\s-]{9,15}$/,
-                message: 'Invalid phone number'
-              }
+              pattern: { value: /^\+?[0-9\s-]{9,15}$/, message: 'Invalid phone number' },
             })}
-            className="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-[#D4AF37] focus:outline-none transition-colors bg-white"
-            placeholder="0771234567"
           />
-          {errors.phone && (
-            <p className="text-red-500 text-sm mt-1">{errors.phone.message}</p>
-          )}
+          {errors.phone && <p className="field__error" role="alert">{errors.phone.message}</p>}
         </div>
 
-        {/* Number of Guests */}
-        <div>
-          <label className="block text-sm font-serif text-gray-700 mb-2">
-            Number of Guests *
-          </label>
-          <select
-            {...register('guests', { required: 'Please select number of guests' })}
-            className="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-[#D4AF37] focus:outline-none transition-colors bg-white"
-          >
+        <div className="field">
+          <label htmlFor="rsvp-guests">Number of Guests *</label>
+          <select id="rsvp-guests" aria-invalid={!!errors.guests} {...register('guests', { required: 'Please select number of guests' })}>
             <option value="">Select...</option>
             <option value="1">1 Guest</option>
             <option value="2">2 Guests</option>
@@ -116,76 +85,33 @@ export function RSVPForm() {
             <option value="4">4 Guests</option>
             <option value="5+">5+ Guests</option>
           </select>
-          {errors.guests && (
-            <p className="text-red-500 text-sm mt-1">{errors.guests.message}</p>
-          )}
+          {errors.guests && <p className="field__error" role="alert">{errors.guests.message}</p>}
         </div>
-
-        {/* Attendance */}
-        <div>
-          <label className="block text-sm font-serif text-gray-700 mb-3">
-            Will you be attending? *
-          </label>
-          <div className="flex gap-4">
-            <label className="flex-1 relative">
-              <input
-                {...register('attendance', { required: 'Please select an option' })}
-                type="radio"
-                value="yes"
-                className="peer sr-only"
-              />
-              <div className="px-6 py-3 rounded-lg border-2 border-gray-200 text-center cursor-pointer peer-checked:border-[#D4AF37] peer-checked:bg-[#D4AF37]/10 transition-all">
-                <span className="font-serif">Joyfully Accept</span>
-              </div>
-            </label>
-            <label className="flex-1 relative">
-              <input
-                {...register('attendance', { required: 'Please select an option' })}
-                type="radio"
-                value="no"
-                className="peer sr-only"
-              />
-              <div className="px-6 py-3 rounded-lg border-2 border-gray-200 text-center cursor-pointer peer-checked:border-[#D4AF37] peer-checked:bg-[#D4AF37]/10 transition-all">
-                <span className="font-serif">Regretfully Decline</span>
-              </div>
-            </label>
-          </div>
-          {errors.attendance && (
-            <p className="text-red-500 text-sm mt-1">{errors.attendance.message}</p>
-          )}
-        </div>
-
-        {/* Dietary Restrictions */}
-        <div>
-          <label className="block text-sm font-serif text-gray-700 mb-2">
-            Dietary Restrictions or Special Requests
-          </label>
-          <textarea
-            {...register('dietaryRestrictions')}
-            rows={3}
-            className="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-[#D4AF37] focus:outline-none transition-colors resize-none bg-white"
-            placeholder="Let us know if you have any dietary restrictions..."
-          />
-        </div>
-
-        {/* Submit Button */}
-        <motion.button
-          type="submit"
-          disabled={isSubmitting}
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          className="w-full py-4 bg-gradient-to-r from-[#D4AF37] to-[#B8941F] text-white rounded-lg font-serif text-lg shadow-lg hover:shadow-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-        >
-          {isSubmitting ? (
-            <span>Sending...</span>
-          ) : (
-            <>
-              <Send className="w-5 h-5" />
-              <span>Send RSVP</span>
-            </>
-          )}
-        </motion.button>
       </div>
-    </motion.form>
+
+      <fieldset className="field">
+        <legend>Will you be attending? *</legend>
+        <div className="choices">
+          <label>
+            <input type="radio" value="yes" {...register('attendance', { required: 'Please select an option' })} />
+            <span>Joyfully Accept</span>
+          </label>
+          <label>
+            <input type="radio" value="no" {...register('attendance', { required: 'Please select an option' })} />
+            <span>Regretfully Decline</span>
+          </label>
+        </div>
+        {errors.attendance && <p className="field__error" role="alert">{errors.attendance.message}</p>}
+      </fieldset>
+
+      <div className="field">
+        <label htmlFor="rsvp-diet">Dietary Restrictions or Special Requests</label>
+        <textarea id="rsvp-diet" rows={2} {...register('dietaryRestrictions')} />
+      </div>
+
+      <button type="submit" disabled={isSubmitting} className="btn btn--solid">
+        {isSubmitting ? 'Sending...' : 'Send RSVP'}
+      </button>
+    </form>
   );
 }

@@ -1,7 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
 import { useForm } from 'react-hook-form';
-import { Heart } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface BlessingData {
@@ -44,50 +42,27 @@ export function BlessingForm() {
   };
 
   return (
-    <motion.form
-      initial={{ opacity: 0, scale: 0.95 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true }}
-      onSubmit={handleSubmit(onSubmit)}
-      className="max-w-xl mx-auto bg-white/60 backdrop-blur-md rounded-3xl p-8 shadow-2xl border border-blue-100"
-    >
-      <div className="space-y-6">
-        <div>
-          <label className="block text-sm font-serif text-[#183d72] mb-2 font-semibold">
-            Your Name
-          </label>
-          <input
-            {...register('name', { required: 'Name is required' })}
-            className="w-full px-4 py-3 rounded-xl border border-blue-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50"
-            placeholder="Name"
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-serif text-[#183d72] mb-2 font-semibold">
-            Your Wishes
-          </label>
-          <textarea
-            {...register('message', { required: 'Please leave a message' })}
-            rows={4}
-            className="w-full px-4 py-3 rounded-xl border border-blue-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/50 resize-none"
-            placeholder="Share your blessings and advice for the couple..."
-          />
-        </div>
-        <motion.button
-          type="submit"
-          disabled={isSubmitting}
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          className="w-full py-4 bg-gradient-to-r from-[#25569a] to-[#183d72] text-white rounded-xl font-serif text-lg shadow-lg flex items-center justify-center gap-2"
-        >
-          {isSubmitting ? 'Sending Love...' : (
-            <>
-              <Heart className="w-5 h-5 fill-current" />
-              <span>Send Blessing</span>
-            </>
-          )}
-        </motion.button>
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="card card--note">
+      <div className="field">
+        <label htmlFor="wish-message">Your Wishes</label>
+        <textarea
+          id="wish-message"
+          rows={5}
+          className="ruled"
+          placeholder="Share your blessings and advice for the couple..."
+          aria-invalid={!!errors.message}
+          {...register('message', { required: 'Please leave a message' })}
+        />
+        {errors.message && <p className="field__error" role="alert">{errors.message.message}</p>}
       </div>
-    </motion.form>
+      <div className="field">
+        <label htmlFor="wish-name">Your Name</label>
+        <input id="wish-name" autoComplete="name" aria-invalid={!!errors.name} {...register('name', { required: 'Name is required' })} />
+        {errors.name && <p className="field__error" role="alert">{errors.name.message}</p>}
+      </div>
+      <button type="submit" disabled={isSubmitting} className="btn btn--solid">
+        {isSubmitting ? 'Sending Love...' : 'Send Blessing'}
+      </button>
+    </form>
   );
 }
